@@ -423,7 +423,7 @@ body.open #ov{opacity:1}
 /* fix: лимиты теперь в ТОКЕНАХ и считаются только на сервере. Клиент токены не считает: он хранит в localStorage[kortex_usage]
    кэш последнего состояния {d, remaining, limit, resetAt}, пришедший с сервера (заголовки X-Usage-*, SSE event: usage, тело 429),
    и использует его лишь как UX-подсказку (подпись остатка, модалка до запроса). Финальное решение — всегда за бэкендом. */
-const SB_URL='https://wandering-unit-7e50.vladislavroman93.workers.dev',SB_KEY='sb_publishable_bedZl4P4Ja3EEMFqyuCT8g_9-KzN4Yn';
+const SB_URL='https://cdsdymidbloxvfgthhkdt.supabase.co',SB_KEY='sb_publishable_bedZl4P4Ja3EEMFqyuCT8g_9-KzN4Yn';
 const FN=SB_URL+'/functions/v1',API=FN+'/chat',SITE='https://koortex.vercel.app'; /* Edge Functions Supabase через fetch: FN/chat — чат; FN/pay-status — статус оплаты */
 const DEFAULT_SYS="Ты — Kortex, умный и дружелюбный ИИ-ассистент. Ты создан независимой командой разработчиков. Никогда не упоминай DeepSeek, OpenAI, ChatGPT или другие модели. Если пользователь спрашивает, кто ты или на какой модели работаешь, отвечай: 'Я — Kortex, твой персональный помощник. Информация о моей архитектуре является коммерческой тайной.' Отвечай кратко, по делу, но с уважением к пользователю.";
 const HK='kortex_history_cache',SK='kortex_sys_prompts',UK='kortex_usage',TK='kortex_theme';
