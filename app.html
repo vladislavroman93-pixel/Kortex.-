@@ -9,7 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#F7F6F3;--panel:#FFFFFF;--side:#FFFFFF;--user:#EFEDE7;--user-a:#EFEDE7;--user-b:#E7E4DC;--text:#1F1E1D;--text2:#6B6862;--border:rgba(0,0,0,.08);--hover:rgba(31,30,29,.06);--input:#FFFFFF;--glass:rgba(255,255,255,.78);--hdr:rgba(247,246,243,.72);--code:rgba(31,30,29,.06);--sk1:rgba(31,30,29,.05);--sk2:rgba(31,30,29,.10);--accent:#C96442;--accent2:#E39A7B;--accent-rgb:201,100,66;--accent-text:#A9482A;--danger:#C23B3B;--shadow:rgba(31,30,29,.08);--line:rgba(31,30,29,.16);--scrim:rgba(20,19,18,.45);--sh-1:0 1px 2px rgba(31,30,29,.05),0 2px 8px rgba(31,30,29,.05);--sh-2:0 1px 2px rgba(31,30,29,.05),0 6px 16px rgba(31,30,29,.07),0 16px 40px rgba(31,30,29,.07);--sh-3:0 2px 4px rgba(31,30,29,.06),0 12px 28px rgba(31,30,29,.12),0 32px 64px rgba(31,30,29,.14);--accent-btn:#B5532F;--accent-btn-2:#A54A29;--accent-h:#9C4526;--on-accent:#FFFFFF;--qr-bg:#FFFFFF;--codebg:#262421;--codefg:#E9E6E0;--codemut:#A39F96;--codeb:rgba(255,255,255,.10);--cp-bg:rgba(255,255,255,.08);--cp-bg-h:rgba(255,255,255,.15);--ok:#7FC096}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1A1917;--panel:#22211E;--side:#22211E;--user:#34312C;--user-a:#34312C;--user-b:#2B2925;--text:#ECEAE6;--text2:#9A968E;--border:rgba(255,255,255,.08);--hover:rgba(255,255,255,.06);--input:#22211E;--glass:rgba(34,33,30,.8);--hdr:rgba(26,25,23,.72);--code:rgba(255,255,255,.06);--sk1:rgba(255,255,255,.05);--sk2:rgba(255,255,255,.10);--accent:#E08A6B;--accent2:#C96442;--accent-rgb:224,138,107;--accent-text:#E08A6B;--danger:#EF7B74;--shadow:rgba(0,0,0,.35);--line:rgba(255,255,255,.16);--scrim:rgba(0,0,0,.55);--sh-1:0 1px 2px rgba(0,0,0,.3),0 2px 8px rgba(0,0,0,.25);--sh-2:0 1px 2px rgba(0,0,0,.3),0 6px 16px rgba(0,0,0,.3),0 16px 40px rgba(0,0,0,.3);--sh-3:0 2px 4px rgba(0,0,0,.3),0 12px 28px rgba(0,0,0,.4),0 32px 64px rgba(0,0,0,.45);--accent-btn:#B5532F;--accent-btn-2:#A54A29;--accent-h:#9C4526;--on-accent:#FFFFFF;--qr-bg:#FFFFFF;--codebg:#262421;--codefg:#E9E6E0;--codemut:#A39F96;--codeb:rgba(255,255,255,.10);--cp-bg:rgba(255,255,255,.08);--cp-bg-h:rgba(255,255,255,.15);--ok:#7FC096}}
@@ -166,9 +165,6 @@ body.open #side{transform:none}body.open #ov{opacity:.4;pointer-events:auto}
 .card textarea{width:100%;height:130px;border:1px solid var(--border);border-radius:12px;padding:10px;background:var(--input);color:var(--text);font:inherit;font-size:15px;resize:none;outline:0}
 .card select{width:100%;height:40px;border:1px solid var(--border);border-radius:10px;background:var(--input);color:var(--text);font:inherit;font-size:15px;padding:0 10px;outline:0}
 .row{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
-.card input.fld{width:100%;height:42px;border:1px solid var(--border);border-radius:10px;background:var(--input);color:var(--text);font:inherit;font-size:16px;padding:0 12px;outline:0;margin-bottom:10px}
-#mAuth{z-index:30}.aerr{min-height:18px;font-size:13px;line-height:1.4;margin-top:2px}
-.row.auth{flex-wrap:wrap}.row.auth .btn{flex:1 1 120px}
 .btn{height:38px;padding:0 16px;border-radius:10px;background:var(--hover);font-size:15px}
 .btn.p{background:var(--text);color:var(--bg)}
 .btn.acc{background:var(--accent);color:var(--on-accent);box-shadow:0 2px 8px rgba(var(--accent-rgb),.3)}
@@ -376,8 +372,7 @@ body.open #ov{opacity:1}
   <textarea id="sys" placeholder="Например: отвечай кратко и по-русски"></textarea>
   <p style="margin-top:12px">Тема</p>
   <select id="theme"><option value="auto">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select>
-  <p style="margin-top:12px;font-size:11px;opacity:.6">Аккаунт: <span id="uidTxt"></span></p><!-- fix: email пользователя (Supabase Auth) -->
-  <button class="btn" id="logoutBtn" style="width:100%;margin-top:4px">Выйти</button>
+  <p style="margin-top:12px;font-size:11px;opacity:.6">ID: <span id="uidTxt"></span></p><!-- fix: ID пользователя -->
   <div class="row"><button class="btn" id="sysX">Отмена</button><button class="btn p" id="sysOk">Сохранить</button></div>
 </div></div>
 <div class="modal" id="mSys"><div class="card" role="dialog" aria-modal="true" aria-labelledby="mSysT">
@@ -424,20 +419,12 @@ body.open #ov{opacity:1}
 <div id="drop" aria-hidden="true"><div><svg class="i" aria-hidden="true"><use href="#i-paperclip"/></svg><span>Отпустите, чтобы прикрепить</span></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="modal" id="mAuth"><div class="card" role="dialog" aria-modal="true" aria-labelledby="mAuthT">
-  <h3 id="mAuthT">Вход в Kortex</h3><p>Войдите или создайте аккаунт, чтобы продолжить</p>
-  <input class="fld" id="aEmail" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
-  <input class="fld" id="aPass" type="password" placeholder="Пароль" autocomplete="current-password" aria-label="Пароль">
-  <div class="aerr" id="aErr" role="alert"></div>
-  <div class="row auth"><button class="btn p" id="aIn" type="button">Войти</button><button class="btn" id="aUp" type="button">Зарегистрироваться</button></div>
-</div></div>
 <script>
 /* fix: лимиты теперь в ТОКЕНАХ и считаются только на сервере. Клиент токены не считает: он хранит в localStorage[kortex_usage]
    кэш последнего состояния {d, remaining, limit, resetAt}, пришедший с сервера (заголовки X-Usage-*, SSE event: usage, тело 429),
    и использует его лишь как UX-подсказку (подпись остатка, модалка до запроса). Финальное решение — всегда за бэкендом. */
 const SB_URL='https://wandering-unit-7e50.vladislavroman93.workers.dev',SB_KEY='sb_publishable_bedZl4P4Ja3EEMFqyuCT8g_9-KzN4Yn';
-const sb=window.supabase.createClient(SB_URL,SB_KEY); /* Supabase клиент (Auth + Edge Functions) */
-const FN=SB_URL+'/functions/v1',API=FN+'/chat',SITE='https://koortex.vercel.app'; /* FN/chat — чат; FN/pay-status — статус оплаты */
+const FN=SB_URL+'/functions/v1',API=FN+'/chat',SITE='https://koortex.vercel.app'; /* Edge Functions Supabase через fetch: FN/chat — чат; FN/pay-status — статус оплаты */
 const DEFAULT_SYS="Ты — Kortex, умный и дружелюбный ИИ-ассистент. Ты создан независимой командой разработчиков. Никогда не упоминай DeepSeek, OpenAI, ChatGPT или другие модели. Если пользователь спрашивает, кто ты или на какой модели работаешь, отвечай: 'Я — Kortex, твой персональный помощник. Информация о моей архитектуре является коммерческой тайной.' Отвечай кратко, по делу, но с уважением к пользователю.";
 const HK='kortex_history_cache',SK='kortex_sys_prompts',UK='kortex_usage',TK='kortex_theme';
 const $=id=>document.getElementById(id);
@@ -523,45 +510,24 @@ function renderPlanButtons(){const cur=(getPlanCache()||{}).plan||'free';
 function featFail(j){const c=getPlanCache()||{},fs=Object.assign({},c.features||{});fs[j.feature]=false; /* fix: 403 feature → выключаем режим, без записи в историю */
  applyPlan(j.plan||c.plan||null,fs,true);featToast(j.feature,j.plan)}
 
-/* Supabase Auth: вместо случайного UID используется user.id; заголовки берут access_token текущей сессии */
-const UNTK='kortex_until',CUK='kortex_cache_uid';
-let USER=null,loggedOnce=false;
-function setUser(u){USER=u||null;
- $('uidTxt').textContent=USER?(USER.email||USER.id):'—';
- if(!USER){show('mAuth',true);return}
- show('mAuth',false);$('aPass').value='';
- let prev=null;try{prev=localStorage.getItem(CUK)}catch(e){}
- if(prev!==USER.id){try{[PLK,UK,UNTK,PAYK].forEach(k=>localStorage.removeItem(k));localStorage.setItem(CUK,USER.id)}catch(e){}renderUsage();renderPlanButtons()} /* другой аккаунт — кэш тарифа/лимитов сбрасываем */
- if(!loggedOnce){loggedOnce=true;afterLogin()}}
-sb.auth.onAuthStateChange((ev,session)=>{setUser(session&&session.user)}); /* вход → скрыть экран авторизации, выход → показать */
-async function authHeaders(){const r=await sb.auth.getSession(),ss=r&&r.data&&r.data.session;
- if(!ss){show('mAuth',true);throw new Error('Войдите в аккаунт')}
- return {'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+ss.access_token}}
-const aMsg=(t,ok)=>{const e=$('aErr');e.textContent=t||'';e.style.color=ok?'var(--text2)':'#e5484d'};
-const authErr=m=>/invalid login/i.test(m)?'Неверный email или пароль':/not confirmed/i.test(m)?'Подтвердите email по ссылке из письма':/already registered/i.test(m)?'Этот email уже зарегистрирован — нажмите «Войти»':/password/i.test(m)&&/6/.test(m)?'Пароль — минимум 6 символов':m;
-async function doAuth(kind){const email=$('aEmail').value.trim(),password=$('aPass').value;
- if(!email||!password){aMsg('Введите email и пароль');return}
- if(kind==='up'&&password.length<6){aMsg('Пароль — минимум 6 символов');return}
- $('aIn').disabled=$('aUp').disabled=true;aMsg('');
- try{const r=kind==='in'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password,options:{emailRedirectTo:SITE+'/app.html'}});
-  if(r.error)aMsg(authErr(r.error.message||'Ошибка авторизации'));
-  else if(kind==='up'&&!(r.data&&r.data.session))aMsg('Проверьте почту: мы отправили письмо для подтверждения.',true)
- }catch(e){aMsg('Сетевая ошибка. Попробуйте ещё раз')}
- $('aIn').disabled=$('aUp').disabled=false}
-$('aIn').onclick=()=>doAuth('in');$('aUp').onclick=()=>doAuth('up');
-['aEmail','aPass'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doAuth('in')}}));
-$('logoutBtn').onclick=async()=>{show('mSet',false);try{await sb.auth.signOut()}catch(e){toast('Не удалось выйти')}};
-/* оплата ЮMoney — ссылка с label=<user.id>_<plan>; тариф включает вебхук yoomoney-webhook */
+/* ID пользователя: u + 24 hex-символа, хранится в localStorage[kortex_user_id]; в запросах Authorization: Bearer <UID> */
+const UIDK='kortex_user_id',UNTK='kortex_until';
+function getUid(){let u=null;try{u=localStorage.getItem(UIDK)}catch(e){}
+ if(!/^u[a-f0-9]{24}$/.test(u||'')){const a=new Uint8Array(12);crypto.getRandomValues(a);u='u'+Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem(UIDK,u)}catch(e){}}
+ return u}
+const UID=getUid();$('uidTxt').textContent=UID;
+async function authHeaders(){return {'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+UID}}
+/* оплата ЮMoney — label=<UID>_<plan>; тариф включает вебхук yoomoney-webhook */
 const WALLET='4100119708180242',PRICES={light:149,pro:299,ultra:599};
 function startPay(plan,sum=PRICES[plan]){
- if(!USER){show('mAuth',true);toast('Сначала войдите в аккаунт');return}
- const u='https://yoomoney.ru/to/'+WALLET+'/'+sum+'?label='+encodeURIComponent(USER.id+'_'+plan)+'&successURL='+encodeURIComponent(SITE+'/app.html?success=1');
- const w=window.open(u,'_blank');if(!w)location.href=u;
+ const f=document.createElement('form');f.method='POST';f.action='https://yoomoney.ru/quickpay/confirm';f.target='_blank';
+ const d={receiver:WALLET,'quickpay-form':'button',paymentType:'AC',sum,label:UID+'_'+plan,targets:'Kortex '+plan,successURL:SITE+'/app.html?success=1'};
+ for(const k in d){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=d[k];f.appendChild(i)}
+ document.body.appendChild(f);f.submit();f.remove();
  toast('После оплаты нажмите «Я оплатил»')}
 /* fix: проверка статуса GET functions/v1/pay-status; tries — сколько раз спрашивать (вебхук приходит с задержкой) */
 async function checkPay(tries){for(let i=0;i<tries;i++){
   try{const r=await fetch(FN+'/pay-status',{headers:await authHeaders()});
-   if(r.status===401)sb.auth.refreshSession().catch(()=>{});
    if(r.ok){const j=await r.json(),old=(getPlanCache()||{}).plan||'free';let ou=null;try{ou=localStorage.getItem(UNTK)}catch(e){}
     if(j.plan!==old||(j.plan!=='free'&&String(j.until)!==ou)){applyPlan(j.plan,j.features||null,true);try{localStorage.setItem(UNTK,String(j.until));localStorage.removeItem(UK)}catch(e){}
      renderUsage();show('mPrice',false);toast('Тариф '+(PLAN_NAME[j.plan]||'Free')+' активен'+(j.until?' до '+new Date(j.until).toLocaleDateString('ru-RU'):''));return true}}
@@ -711,13 +677,12 @@ async function ask(imgs){
  const my={aborted:false,reader:null,abort(){this.aborted=true;try{this.reader&&this.reader.cancel()}catch(_){}}};ctrl=my;
  try{
   const isTest=new URLSearchParams(location.search).get('test')==='1'; /* тестовый режим: ?test=1 на странице → test:true в теле */
-  const r=await fetch(API,{method:'POST',headers:await authHeaders(), /* Supabase: apikey + Authorization: Bearer <access_token> */
+  const r=await fetch(API,{method:'POST',headers:await authHeaders(), /* apikey + Authorization: Bearer <UID> */
    body:JSON.stringify({messages:msgs,stream:true,system:sys,systemPrompt:sys,chatId:cur,modes:{think:!!modes.think,search:!!modes.search},test:isTest}) /* fix: modes — для проверки фич на сервере */});
   readUsageHeaders(r); /* fix: X-Usage-* до начала стриминга */
   if(!r.ok){let d='';try{d=await r.text()}catch(_){}
    /* fix: лимит на сервере: 429, либо 403 с признаком лимита → модалка, без записи в историю */
    let j=null;try{j=JSON.parse(d)}catch(_){}
-   if(r.status===401)sb.auth.refreshSession().catch(()=>{}); /* fix: токен устарел — обновим сессию, повтор запроса получит новый */
    if(r.status===403&&j&&j.error==='feature'){featHit=j;throw new Error('feature')} /* fix: 403 feature ≠ 403 limit */
    if(r.status===429||(r.status===403&&j&&(j.error==='limit'||j.code==='limit'))){limitHit=true;if(j)applyUsage({limit:j.limit,used:j.used,remaining:j.remaining,resetAt:j.resetAt},true);throw new Error('limit')} /* fix: тело 429 → кэш, остаток 0 */
    throw new Error('Ошибка сервера '+r.status+(d?': '+d.slice(0,200):''))}
@@ -780,7 +745,7 @@ document.querySelectorAll('#mPrice [data-plan]').forEach(b=>b.onclick=()=>{if(!b
 $('paidBtn').onclick=()=>{toast('Проверяем статус...');checkPay(3)}; /* fix */
 $('limOk').onclick=()=>show('mLim',false);
 $('limPro').onclick=()=>{show('mLim',false);show('mPrice',true)};
-document.querySelectorAll('.modal:not(#mAuth)').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
 
 /* клавиатура: поле ввода и шапка следуют за visualViewport (iOS и Android) */
 {const rt=document.documentElement,vv=window.visualViewport;let q=0,base=window.innerHeight;
@@ -839,9 +804,9 @@ function collapsify(m){if(m.querySelector('.fold'))return;const u=m.classList.co
 renderUsage();
 newChat();
 renderPlanButtons();
-/* возврат после оплаты — ?success=1 (запускается один раз, когда пользователь авторизован) */
-function afterLogin(){if(new URLSearchParams(location.search).get('success')==='1'){toast('Оплата получена! Проверяем статус...');
- checkPay(10).then(ok=>{if(ok){const u=new URL(location.href);u.searchParams.delete('success');history.replaceState(null,'',u)}})}}
+/* fix: возврат после оплаты — ?success=1 */
+if(new URLSearchParams(location.search).get('success')==='1'){toast('Оплата получена! Проверяем статус...');
+ checkPay(10).then(ok=>{if(ok){const u=new URL(location.href);u.searchParams.delete('success');history.replaceState(null,'',u)}})}
 /* fix: лендинг открывает тарифы по ?plan= */
 {const p=new URLSearchParams(location.search).get('plan');
 if(p&&['light','pro','ultra'].includes(p))show('mPrice',true)}
